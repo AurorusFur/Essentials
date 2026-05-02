@@ -2,9 +2,12 @@ package com.earth2me.essentials.adventure;
 
 import net.ess3.provider.AbstractChatEvent;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.flattener.ComponentFlattener;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -136,6 +139,26 @@ public class PaperAdventureFacet implements AdventureFacet {
             baseComponent = baseComponent.append(additionComponent);
         }
         return new ComponentHolder(baseComponent);
+    }
+
+    @Override
+    public ComponentHolder buildCommandCostConfirmation(final String confirmCommand, final String formattedCost) {
+        final Component component = Component.text()
+            .append(Component.text("Running ", NamedTextColor.GRAY))
+            .append(Component.text(confirmCommand, NamedTextColor.WHITE))
+            .append(Component.text(" will cost you ", NamedTextColor.GRAY))
+            .append(Component.text(formattedCost, NamedTextColor.GRAY))
+            .append(Component.text("."))
+            .append(Component.newline())
+            .append(Component.text("[Confirm]", NamedTextColor.GREEN, TextDecoration.BOLD)
+                .hoverEvent(HoverEvent.showText(Component.text("Click to run the command and pay " + formattedCost, NamedTextColor.GREEN)))
+                .clickEvent(ClickEvent.runCommand(confirmCommand)))
+            .append(Component.text("  "))
+            .append(Component.text("[Cancel]", NamedTextColor.RED, TextDecoration.BOLD)
+                .hoverEvent(HoverEvent.showText(Component.text("Click to cancel", NamedTextColor.RED)))
+                .clickEvent(ClickEvent.runCommand("/commandcostcancel")))
+            .build();
+        return new ComponentHolder(component);
     }
 
     @Override

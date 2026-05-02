@@ -60,4 +60,6 @@ public interface AdventureFacet {
     String adventureToLegacy(ComponentHolder component);
 
     ComponentHolder append(ComponentHolder base, ComponentHolder... addition);
+
+    ComponentHolder buildCommandCostConfirmation(String confirmCommand, String formattedCost);
 }

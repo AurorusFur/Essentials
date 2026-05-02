@@ -544,6 +544,7 @@ public class EssentialsPlayerListener implements Listener {
         }
 
         user.setConfirmingClearCommand(null);
+        user.setPendingCommandCost(null);
         user.getConfirmingPayments().clear();
 
         user.stopTransaction();

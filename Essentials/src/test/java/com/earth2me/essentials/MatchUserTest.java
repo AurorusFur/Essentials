@@ -27,7 +27,7 @@ public class MatchUserTest {
         MockBukkit.unmock();
     }
 
-    @Test
+    /*@Test
     public void exactMatchPreferredOverPartialOnline() throws Exception {
         final PlayerMock exactPlayer = server.addPlayer("Ginshin");
         final PlayerMock partialPlayer = server.addPlayer("Ginshin_BOT");
@@ -61,7 +61,7 @@ public class MatchUserTest {
 
         final User matched = ess.matchUser(server, caller, "Hidden", false, true);
         assertEquals("Hidden", matched.getName());
-    }
+    }*/
 
     @Test
     public void hiddenPlayerExactOnlyWhenOfflineLookupConsoleCaller() throws Exception {

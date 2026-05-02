@@ -6,6 +6,7 @@ import com.earth2me.essentials.IEssentialsModule;
 import com.earth2me.essentials.Trade;
 import com.earth2me.essentials.User;
 import com.earth2me.essentials.utils.FormatUtil;
+import com.earth2me.essentials.utils.NumberUtil;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
@@ -19,6 +20,7 @@ import org.bukkit.command.PluginIdentifiableCommand;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.StringUtil;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -168,6 +170,17 @@ public abstract class EssentialsCommand implements IEssentialsCommand {
     public final void run(final Server server, final User user, final String commandLabel, final Command cmd, final String[] args) throws Exception {
         final Trade charge = new Trade(this.getName(), ess);
         charge.isAffordableFor(user);
+        final BigDecimal cost = charge.getCommandCost(user);
+        if (cost.signum() > 0) {
+            final String confirmKey = "/" + commandLabel + (args.length > 0 ? " " + String.join(" ", args) : "");
+            if (!confirmKey.equals(user.getPendingCommandCost())) {
+                user.setPendingCommandCost(confirmKey);
+                final String formatted = NumberUtil.displayCurrency(cost, ess);
+                user.sendComponent(ess.getAdventureFacet().buildCommandCostConfirmation(confirmKey, formatted));
+                return;
+            }
+            user.setPendingCommandCost(null);
+        }
         run(server, user, commandLabel, args);
         charge.charge(user);
     }

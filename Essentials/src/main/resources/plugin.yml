@@ -88,6 +88,10 @@ commands:
     description: Toggles whether you are prompted to confirm inventory clears.
     usage: /<command>
     aliases: [eclearinventoryconfirmtoggle, clearinventoryconfirmoff, eclearinventoryconfirmoff, clearconfirmoff, eclearconfirmoff, clearconfirmon, eclearconfirmon, clearconfirm, eclearconfirm]
+  commandcostcancel:
+    description: Cancels a pending command cost confirmation.
+    usage: /<command>
+    aliases: [ecommandcostcancel]
   condense:
     description: Condenses items into a more compact blocks.
     usage: /<command> [itemname]
@@ -718,6 +722,9 @@ permissions:
     description: Allows the bypassing of all command cooldowns
   essentials.commandcooldowns.bypass.<commandname>:
     description: Allows the bypassing of the cooldown for a specific command
+  essentials.commandcostcancel:
+    default: true
+    description: Allows access to the /commandcostcancel command
   essentials.compass:
     description: Allows access to the /compass command
   essentials.condense:

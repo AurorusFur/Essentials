@@ -67,6 +67,7 @@ public class User extends UserData implements Comparable<User>, IMessageRecipien
     // User command confirmation strings
     private final Map<User, BigDecimal> confirmingPayments = new WeakHashMap<>();
     private String confirmingClearCommand;
+    private String pendingCommandCost;
     private String lastHomeConfirmation;
 
     // User teleport variables
@@ -1245,6 +1246,14 @@ public class User extends UserData implements Comparable<User>, IMessageRecipien
 
     public void setConfirmingClearCommand(final String command) {
         this.confirmingClearCommand = command;
+    }
+
+    public String getPendingCommandCost() {
+        return pendingCommandCost;
+    }
+
+    public void setPendingCommandCost(final String command) {
+        this.pendingCommandCost = command;
     }
 
     /**
